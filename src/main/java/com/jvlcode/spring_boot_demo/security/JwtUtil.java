@@ -3,11 +3,12 @@ package com.jvlcode.spring_boot_demo.security;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
 import java.util.Date;
 
-
+@Component
 public class JwtUtil {
     private static final String secretKey="DRTzrF1MvvwpDO3P/VjqAmpp0vYSYWdtrccAqGE6Ud4=";
     private final SecretKey bitKey= Keys.hmacShaKeyFor(secretKey.getBytes());
