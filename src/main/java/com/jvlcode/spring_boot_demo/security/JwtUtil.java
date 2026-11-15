@@ -21,4 +21,19 @@ public class JwtUtil {
                 .signWith(bitKey,Jwts.SIG.HS256)
                 .compact();
     }
+
+//    public Boolean validateToken(String authToken,UserDetails userDetails){
+//        return extractUserName(authToken).equals(userDetails.getUsername());
+//    }
+
+    public  String extractUserName(String authToken){
+       return Jwts.parser()
+                .verifyWith(bitKey)
+                .build()
+                .parseSignedClaims(authToken)
+                .getPayload()
+                .getSubject();
+    }
+
+
 }
