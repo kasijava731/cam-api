@@ -11,8 +11,10 @@ import java.util.List;
 @RequestMapping("/api/ofusers")
 public class OfUserController {
     private OfUserRepository ofUserRepository;
-    public OfUserController(OfUserRepository ofUserRepository) {
+    private PasswordEncoder passwordEncoder;
+    public OfUserController(OfUserRepository ofUserRepository,PasswordEncoder passwordEncoder) {
         this.ofUserRepository = ofUserRepository;
+        this.passwordEncoder=passwordEncoder;
     }
 
     @GetMapping
@@ -22,6 +24,7 @@ public class OfUserController {
 
     @PostMapping
     public OfUsersEntity saveOfUser(@RequestBody OfUsersEntity ofUsersEntity) {
+        ofUsersEntity.setPassword(passwordEncoder.encode(ofUsersEntity.getPassword()));
         return ofUserRepository.save(ofUsersEntity);
     }
 }
