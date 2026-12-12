@@ -2,11 +2,13 @@ package com.jvlcode.spring_boot_demo.entity;
 
 import jakarta.persistence.*;
 
+import java.io.Serializable;
 import java.util.Objects;
 
 @Entity
 @Table(name="ofusers")
-public class OfUsersEntity{
+public class OfUsersEntity implements Serializable {
+    private static final long serialVersionUID = 1L;
     @Id
     @GeneratedValue(strategy= GenerationType.IDENTITY)
     private  Long id;
